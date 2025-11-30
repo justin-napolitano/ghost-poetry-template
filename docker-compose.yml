@@ -1,0 +1,58 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    networks:
+      - internal
+
+  ghost-mysql:
+    image: mysql:8
+    environment:
+      MYSQL_DATABASE: ghost_poetry
+      MYSQL_USER: ghost
+      MYSQL_PASSWORD: ${GHOST_DB_PASSWORD:-ghostpass}
+      MYSQL_ROOT_PASSWORD: ${GHOST_DB_ROOT_PASSWORD:-rootpass}
+    volumes:
+      - ./data/ghost-mysql:/var/lib/mysql
+    networks:
+      - internal
+
+  ghost:
+    image: ghost:5-alpine
+    depends_on:
+      - ghost-mysql
+    environment:
+      database__client: mysql
+      database__connection__host: ghost-mysql
+      database__connection__user: ghost
+      database__connection__password: ${GHOST_DB_PASSWORD:-ghostpass}
+      database__connection__database: ghost_poetry
+      url: http://localhost:2368
+    volumes:
+      - ./ghost/content:/var/lib/ghost/content
+    ports:
+      - "2368:2368"
+    networks:
+      - internal
+
+  app:
+    build: ./app
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    networks:
+      - internal
+
+networks:
+  internal:
+    driver: bridge
