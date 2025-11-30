@@ -9,8 +9,10 @@
     "test": "jest --runInBand"
   },
   "dependencies": {
+    "@tryghost/admin-api": "^1.14.2",
     "dotenv": "^16.4.0",
     "express": "^4.19.0",
+    "marked": "^17.0.1",
     "pg": "^8.11.0"
   },
   "devDependencies": {

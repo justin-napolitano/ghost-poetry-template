@@ -1,0 +1,20 @@
+{{!< default}}
+
+{{#post}}
+<article class="pj-post {{post_class}}">
+    <header class="pj-post-header">
+        <h1 class="pj-post-title">{{title}}</h1>
+        <p class="pj-post-meta">
+            <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMMM D, YYYY"}}</time>
+            {{#if primary_tag}}
+                <span class="pj-post-tag">{{primary_tag.name}}</span>
+            {{/if}}
+        </p>
+    </header>
+
+    <section class="pj-post-content">
+        {{content}}
+    </section>
+</article>
+{{/post}}
+

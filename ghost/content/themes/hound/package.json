@@ -1,0 +1,14 @@
+{
+  "name": "hound",
+  "version": "0.1.0",
+  "description": "Charcoal, anonymous, full-stack poetry theme for Ghost",
+  "engines": {
+    "ghost-api": "v5"
+  },
+  "author": {
+     "email":"justin@justin-napolitano.com"
+  },
+  "license": "MIT",
+  "author.email": "justin@justin-napolitano.com"
+}
+

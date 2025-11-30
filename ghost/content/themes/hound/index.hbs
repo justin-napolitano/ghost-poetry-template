@@ -1,0 +1,18 @@
+{{!< default}}
+
+{{#if posts}}
+<section class="hound-stack">
+    {{#foreach posts}}
+        <article class="hound-entry hound-entry--index {{post_class}}">
+            {{#if title}}
+                <h1 class="hound-title">{{title}}</h1>
+            {{/if}}
+
+            <section class="hound-body hound-body--index">
+                {{content}}
+            </section>
+        </article>
+    {{/foreach}}
+</section>
+{{/if}}
+

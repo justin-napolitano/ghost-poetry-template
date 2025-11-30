@@ -1,0 +1,11 @@
+{
+  "name": "poetry-journal",
+  "version": "0.1.0",
+  "description": "Minimal poetry journal theme for Ghost",
+  "engines": {
+    "ghost-api": "v5"
+  },
+  "author": "you",
+  "license": "MIT"
+}
+

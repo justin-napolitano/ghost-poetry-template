@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{{meta_title}}</title>
+
+    {{!-- Base typography / colors --}}
+    <link rel="stylesheet" href="{{asset "css/screen.css"}}" />
+
+    {{ghost_head}}
+</head>
+<body class="{{body_class}}">
+    <div class="pj-viewport">
+        <header class="pj-header">
+            <div class="pj-header-inner">
+                <a class="pj-site-title" href="{{@site.url}}">{{@site.title}}</a>
+                {{navigation}}
+            </div>
+        </header>
+
+        <main class="pj-main">
+            {{{body}}}
+        </main>
+
+        <footer class="pj-footer">
+            <div class="pj-footer-inner">
+                <span>{{@site.title}} &copy; {{date format="YYYY"}}</span>
+                <span class="pj-footer-powered">Published with Ghost</span>
+            </div>
+        </footer>
+    </div>
+
+    {{ghost_foot}}
+</body>
+</html>
+

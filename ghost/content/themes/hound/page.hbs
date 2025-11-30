@@ -1,0 +1,22 @@
+{{!< default}}
+
+{{#post}}
+<article class="hound-entry hound-entry--page {{post_class}}">
+    {{#if @page.show_title_and_feature_image}}
+        {{#if feature_image}}
+            <figure class="hound-page-feature">
+                <img src="{{feature_image}}" alt="{{title}}" />
+            </figure>
+        {{/if}}
+
+        {{#if title}}
+            <h1 class="hound-title hound-title--page">{{title}}</h1>
+        {{/if}}
+    {{/if}}
+
+    <section class="hound-body hound-body--page">
+        {{content}}
+    </section>
+</article>
+{{/post}}
+

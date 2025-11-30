@@ -28,6 +28,7 @@ services:
     image: ghost:5-alpine
     depends_on:
       - ghost-mysql
+    restart: always
     environment:
       database__client: mysql
       database__connection__host: ghost-mysql

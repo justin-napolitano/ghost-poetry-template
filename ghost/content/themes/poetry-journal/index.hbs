@@ -1,0 +1,36 @@
+{{!< default}}
+
+<section class="pj-index">
+    <header class="pj-index-header">
+        <h1 class="pj-index-title">{{@site.title}}</h1>
+        {{#if @site.description}}
+            <p class="pj-index-description">{{@site.description}}</p>
+        {{/if}}
+    </header>
+
+    {{#if posts}}
+        <div class="pj-post-list">
+            {{#foreach posts}}
+                <article class="pj-post-card {{post_class}}">
+                    <a href="{{url}}" class="pj-post-card-link">
+                        <h2 class="pj-post-card-title">{{title}}</h2>
+                        {{#if excerpt}}
+                            <p class="pj-post-card-excerpt">{{excerpt}}</p>
+                        {{/if}}
+                        <p class="pj-post-card-meta">
+                            <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMMM D, YYYY"}}</time>
+                            {{#if primary_tag}}
+                                <span class="pj-post-card-tag">{{primary_tag.name}}</span>
+                            {{/if}}
+                        </p>
+                    </a>
+                </article>
+            {{/foreach}}
+        </div>
+
+        {{pagination}}
+    {{else}}
+        <p class="pj-empty">No poems yet. Once you publish, they’ll appear here.</p>
+    {{/if}}
+</section>
+

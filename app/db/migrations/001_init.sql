@@ -1,5 +1,6 @@
 -- Initial schema: magazines, articles, article_targets
-
+-- Enable pgcrypto so gen_random_uuid() works
+create extension if not exists pgcrypto;
 create table if not exists magazines (
   id              text primary key,
   name            text not null,

@@ -1,0 +1,295 @@
+:root {
+  --bg: #050608;
+  --fg: #f9fafb;
+  --fg-soft: #e5e7eb;
+  --muted: #9ca3af;
+
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Georgia", "Iowan Old Style", "Times New Roman", serif;
+}
+
+/* base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* layout shell */
+
+.hound-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hound-main {
+  flex: 1;
+  max-width: 1100px;       /* overall page width */
+  margin: 0 auto;
+  padding: 3rem 2rem 4rem; /* top/bottom/side padding */
+}
+
+/* stack of poems on index */
+
+.hound-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;                /* space between poems */
+}
+
+/* poem container */
+
+.hound-entry {
+  position: relative;
+}
+
+/* Pages (about, etc.) */
+
+.hound-entry--page {
+  max-width: 52rem;
+  width: 100%;
+  margin: 5rem auto 0;
+  font-family: var(--font-serif);
+}
+
+.hound-title--page {
+  font-size: 1.25rem;
+  margin: 0 0 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.hound-body--page {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.85;
+}
+
+/* Feature image on pages (if you ever use it) */
+.hound-page-feature {
+  margin: 0 0 1.5rem;
+}
+
+.hound-page-feature img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+
+/*
+  Index entries:
+  - Wide, readable column
+  - Slight misalignment using nth-of-type
+*/
+
+.hound-entry--index {
+  font-family: var(--font-serif);
+  color: var(--fg);
+
+  max-width: 52rem;       /* main reading width */
+  width: 100%;
+  margin-left: 0;
+}
+
+/* 2nd, 4th, etc → a bit indented */
+.hound-entry--index:nth-of-type(2n) {
+  max-width: 48rem;
+  margin-left: 2.5rem;
+}
+
+/* 3rd, 6th, etc → slightly different indent */
+.hound-entry--index:nth-of-type(3n) {
+  max-width: 50rem;
+  margin-left: 1.5rem;
+}
+
+/* 5th, 10th, etc → a hair narrower and pushed more */
+.hound-entry--index:nth-of-type(5n) {
+  max-width: 46rem;
+  margin-left: 3rem;
+}
+
+/* title: just a line above the poem */
+
+.hound-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+/* single view title slightly larger but not shouty */
+
+.hound-title--single {
+  font-size: 1.25rem;
+  margin-bottom: 0.8rem;
+}
+
+/* poem body */
+
+.hound-body {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+/* keep paragraph spacing gentle */
+
+.hound-body p {
+  margin: 0 0 1.1rem;
+}
+
+.hound-body p + p {
+  margin-top: 0.2rem;
+}
+
+/* single poem view (post.hbs) */
+
+.hound-entry--single {
+  max-width: 52rem;
+  width: 100%;
+  margin: 5rem auto 0;
+  font-family: var(--font-serif);
+}
+
+/* soft fade-in for single poem */
+
+body.post-template .hound-entry--single {
+  opacity: 0;
+  transform: translateY(4px);
+  animation: hound-fade-in 180ms ease-out forwards;
+}
+
+@keyframes hound-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* headings inside content (if you use them) */
+
+.hound-body h2,
+.hound-body h3,
+.hound-body h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  margin: 1.6rem 0 0.8rem;
+}
+
+/* blockquotes (optional, still low-key) */
+
+.hound-body blockquote {
+  margin: 1.4rem 0;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(148, 163, 184, 0.6);
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* responsive */
+
+@media (max-width: 768px) {
+  .hound-main {
+    padding: 2rem 1.25rem 3rem;
+  }
+
+  .hound-entry--index,
+  .hound-entry--index:nth-of-type(2n),
+  .hound-entry--index:nth-of-type(3n),
+  .hound-entry--index:nth-of-type(5n),
+  .hound-entry--single {
+    max-width: 100%;
+    margin-left: 0;
+  }
+
+  .hound-body {
+    font-size: 1rem;
+  }
+}
+
+/* ----------------------------------------------------------
+   Koenig editor content (images, cards, wide / full width)
+   ---------------------------------------------------------- */
+
+/* Base content images */
+.hound-body img,
+.hound-body .kg-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+}
+
+/* Generic content cards */
+.hound-body .kg-card {
+  margin: 1.5rem 0;
+}
+
+/* Wide images: a bit wider than the text column, still centered */
+.hound-body .kg-width-wide {
+  max-width: 70rem;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Full-width images: stretch to viewport width, centered */
+.hound-body .kg-width-full {
+  width: 100vw;
+  max-width: none;
+  margin: 2rem 50%;
+  transform: translateX(-50%);
+}
+
+/* Optional: gallery layout stays low-key */
+.hound-body .kg-gallery-card {
+  margin: 1.75rem 0;
+}
+
+.hound-body .kg-gallery-container {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.hound-body .kg-gallery-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hound-body .kg-gallery-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
